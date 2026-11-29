@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- Abre a ligação ao Facebook logo no início, para o PageView disparar mais cedo -->
+<link rel="preconnect" href="https://connect.facebook.net" crossorigin />
+<link rel="preconnect" href="https://www.facebook.com" />
 <title>Proteína Sem Fome · 60 Mini Batidos para Quem Usa Mounjaro</title>
 <meta name="description" content="60 mini batidos proteicos de 150 a 250 ml para atingires a tua proteína do dia mesmo sem apetite e sem enjoos. Para consultar no telemóvel, acesso imediato." />
 
@@ -83,8 +86,11 @@ fbq('track', 'PageView');
   .btn-hero{background:var(--gradient-cta);padding:16px 18px;font-size:15px}
   .btn-hero:hover{background:linear-gradient(to right,#DB2777,#BE185D)}
   .btn-full{width:100%}
-  .pulse{animation:pulse-cta 2s cubic-bezier(.4,0,.6,1) infinite}
-  @keyframes pulse-cta{0%,100%{transform:scale(1);box-shadow:0 6px 20px rgba(236,72,153,.35)}50%{transform:scale(1.03);box-shadow:0 10px 30px rgba(236,72,153,.55)}}
+  /* pulsar só com transform/opacity: corre na GPU e não ocupa o processador */
+  .pulse{position:relative;animation:pulse-cta 2s cubic-bezier(.4,0,.6,1) infinite}
+  @keyframes pulse-cta{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+  .pulse::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 10px 30px rgba(236,72,153,.55);opacity:0;pointer-events:none;animation:pulse-glow 2s cubic-bezier(.4,0,.6,1) infinite}
+  @keyframes pulse-glow{50%{opacity:1}}
   .btn svg{width:18px;height:18px;flex-shrink:0}
 
   /* ===== Hero ===== */
@@ -248,6 +254,9 @@ fbq('track', 'PageView');
     animation:neonSpin 3s linear infinite}
   .plans{isolation:isolate}
   .plan.pro .badge{z-index:2}
+  /* o neon só anima quando o cartão está visível no ecrã */
+  .plan.pro,.plan.pro::before,.plan.pro::after{animation-play-state:paused}
+  .plan.pro.on,.plan.pro.on::before,.plan.pro.on::after{animation-play-state:running}
   @keyframes neonSpin{to{--neon:360deg}}
   @keyframes neonPulse{0%,100%{box-shadow:0 0 0 rgba(236,72,153,0),0 25px 50px -12px rgba(236,72,153,.35)}
     50%{box-shadow:0 0 22px 3px rgba(236,72,153,.55),0 25px 50px -12px rgba(236,72,153,.45)}}
@@ -324,7 +333,11 @@ src="https://www.facebook.com/tr?id=1728015872375859&ev=PageView&noscript=1"
     <h2>Atinge a tua proteína do dia em <em>3 copos pequenos</em>, mesmo sem apetite e sem enjoos.</h2>
 
     <div class="mockup">
-      <img src="mockup-hero.jpg" alt="Proteína Sem Fome — páginas reais do manual de 60 mini batidos">
+      <picture>
+        <source type="image/avif" srcset="hero/mockup-480.avif 480w, hero/mockup-800.avif 800w, hero/mockup-1200.avif 1200w" sizes="(min-width:640px) 398px, calc(100vw - 32px)">
+        <source type="image/webp" srcset="hero/mockup-480.webp 480w, hero/mockup-800.webp 800w, hero/mockup-1200.webp 1200w" sizes="(min-width:640px) 398px, calc(100vw - 32px)">
+        <img src="mockup-hero.jpg" alt="Proteína Sem Fome — páginas reais do manual de 60 mini batidos" width="1600" height="900" fetchpriority="high">
+      </picture>
     </div>
 
     <ul class="hero-bul">
@@ -410,30 +423,30 @@ src="https://www.facebook.com/tr?id=1728015872375859&ev=PageView&noscript=1"
     </div>
     <div class="car" id="car">
       <div class="track">
-        <div class="pg"><img src="receitas/r7.jpg" alt="Receita: Pera de colher" width="600" height="847" decoding="async"></div>
-        <div class="pg"><img src="receitas/r12.jpg" alt="Receita: Pêssego aveludado" width="600" height="847" decoding="async"></div>
-        <div class="pg"><img src="receitas/r18.jpg" alt="Receita: Quark de baunilha" width="600" height="847" decoding="async"></div>
-        <div class="pg"><img src="receitas/r23.jpg" alt="Receita: Melão e manjericão" width="600" height="847" decoding="async"></div>
-        <div class="pg"><img src="receitas/r29.jpg" alt="Receita: Bolacha Maria e limão" width="600" height="847" decoding="async"></div>
-        <div class="pg"><img src="receitas/r34.jpg" alt="Receita: Cereja e cacau intenso" width="600" height="847" decoding="async"></div>
-        <div class="pg"><img src="receitas/r40.jpg" alt="Receita: Galão clássico" width="600" height="847" decoding="async"></div>
-        <div class="pg"><img src="receitas/r45.jpg" alt="Receita: Galão de amêndoa" width="600" height="847" decoding="async"></div>
-        <div class="pg"><img src="receitas/r51.jpg" alt="Receita: Aveia, maçã e noz" width="600" height="847" decoding="async"></div>
-        <div class="pg"><img src="receitas/r56.jpg" alt="Receita: Abacate com limão" width="600" height="847" decoding="async"></div>
-        <div class="pg"><img src="receitas/r62.jpg" alt="Receita: Skyr com morango" width="600" height="847" decoding="async"></div>
-        <div class="pg"><img src="receitas/r67.jpg" alt="Receita: Quark de café" width="600" height="847" decoding="async"></div>
-        <div class="pg" aria-hidden="true"><img src="receitas/r7.jpg" alt="" width="600" height="847" decoding="async"></div>
-        <div class="pg" aria-hidden="true"><img src="receitas/r12.jpg" alt="" width="600" height="847" decoding="async"></div>
-        <div class="pg" aria-hidden="true"><img src="receitas/r18.jpg" alt="" width="600" height="847" decoding="async"></div>
-        <div class="pg" aria-hidden="true"><img src="receitas/r23.jpg" alt="" width="600" height="847" decoding="async"></div>
-        <div class="pg" aria-hidden="true"><img src="receitas/r29.jpg" alt="" width="600" height="847" decoding="async"></div>
-        <div class="pg" aria-hidden="true"><img src="receitas/r34.jpg" alt="" width="600" height="847" decoding="async"></div>
-        <div class="pg" aria-hidden="true"><img src="receitas/r40.jpg" alt="" width="600" height="847" decoding="async"></div>
-        <div class="pg" aria-hidden="true"><img src="receitas/r45.jpg" alt="" width="600" height="847" decoding="async"></div>
-        <div class="pg" aria-hidden="true"><img src="receitas/r51.jpg" alt="" width="600" height="847" decoding="async"></div>
-        <div class="pg" aria-hidden="true"><img src="receitas/r56.jpg" alt="" width="600" height="847" decoding="async"></div>
-        <div class="pg" aria-hidden="true"><img src="receitas/r62.jpg" alt="" width="600" height="847" decoding="async"></div>
-        <div class="pg" aria-hidden="true"><img src="receitas/r67.jpg" alt="" width="600" height="847" decoding="async"></div>
+        <div class="pg"><img src="receitas/r7.webp" alt="Receita: Pera de colher" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg"><img src="receitas/r12.webp" alt="Receita: Pêssego aveludado" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg"><img src="receitas/r18.webp" alt="Receita: Quark de baunilha" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg"><img src="receitas/r23.webp" alt="Receita: Melão e manjericão" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg"><img src="receitas/r29.webp" alt="Receita: Bolacha Maria e limão" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg"><img src="receitas/r34.webp" alt="Receita: Cereja e cacau intenso" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg"><img src="receitas/r40.webp" alt="Receita: Galão clássico" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg"><img src="receitas/r45.webp" alt="Receita: Galão de amêndoa" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg"><img src="receitas/r51.webp" alt="Receita: Aveia, maçã e noz" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg"><img src="receitas/r56.webp" alt="Receita: Abacate com limão" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg"><img src="receitas/r62.webp" alt="Receita: Skyr com morango" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg"><img src="receitas/r67.webp" alt="Receita: Quark de café" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg" aria-hidden="true"><img src="receitas/r7.webp" alt="" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg" aria-hidden="true"><img src="receitas/r12.webp" alt="" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg" aria-hidden="true"><img src="receitas/r18.webp" alt="" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg" aria-hidden="true"><img src="receitas/r23.webp" alt="" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg" aria-hidden="true"><img src="receitas/r29.webp" alt="" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg" aria-hidden="true"><img src="receitas/r34.webp" alt="" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg" aria-hidden="true"><img src="receitas/r40.webp" alt="" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg" aria-hidden="true"><img src="receitas/r45.webp" alt="" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg" aria-hidden="true"><img src="receitas/r51.webp" alt="" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg" aria-hidden="true"><img src="receitas/r56.webp" alt="" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg" aria-hidden="true"><img src="receitas/r62.webp" alt="" width="500" height="706" loading="lazy" decoding="async"></div>
+        <div class="pg" aria-hidden="true"><img src="receitas/r67.webp" alt="" width="500" height="706" loading="lazy" decoding="async"></div>
       </div>
     </div>
     <div class="car-nav" style="justify-content:center"><small>12 das 60 receitas do manual</small></div>
@@ -471,19 +484,19 @@ src="https://www.facebook.com/tr?id=1728015872375859&ev=PageView&noscript=1"
     </div>
     <div class="bonus-list">
       <div class="bonus"><span class="ribbon">Bónus 1</span>
-        <div class="bstack"><img class="bk" src="bonus-img/b1-pag.jpg" alt="" width="260" height="367" loading="lazy"><img class="fr" src="bonus-img/b1-capa.jpg" alt="Capa do bónus A Minha Meta em 3 Copos" width="260" height="367" loading="lazy"></div>
+        <div class="bstack"><img class="bk" src="bonus-img/b1-pag.webp" alt="" width="260" height="367" loading="lazy"><img class="fr" src="bonus-img/b1-capa.webp" alt="Capa do bónus A Minha Meta em 3 Copos" width="260" height="367" loading="lazy"></div>
         <div><h3>Tabela "A Minha Meta em 3 Copos"</h3>
           <p class="why">"E se eu não souber quanta proteína preciso?"</p>
           <p>Procuras o teu peso e vês a tua meta diária e a combinação de 3 batidos que lá chega. Sem fazer contas.</p>
           <div class="val"><s>9,90 €</s><span class="pill-free">✓ Grátis hoje</span></div></div></div>
       <div class="bonus"><span class="ribbon">Bónus 2</span>
-        <div class="bstack"><img class="bk" src="bonus-img/b2-pag.jpg" alt="" width="260" height="367" loading="lazy"><img class="fr" src="bonus-img/b2-capa.jpg" alt="Capa do bónus Preparação da Semana em 20 Minutos" width="260" height="367" loading="lazy"></div>
+        <div class="bstack"><img class="bk" src="bonus-img/b2-pag.webp" alt="" width="260" height="367" loading="lazy"><img class="fr" src="bonus-img/b2-capa.webp" alt="Capa do bónus Preparação da Semana em 20 Minutos" width="260" height="367" loading="lazy"></div>
         <div><h3>Preparação da Semana em 20 Minutos</h3>
           <p class="why">"E se eu não tiver tempo todos os dias?"</p>
           <p>Como deixar as porções prontas no frigorífico ou no congelador para a semana toda, com lista de compras incluída.</p>
           <div class="val"><s>9,90 €</s><span class="pill-free">✓ Grátis hoje</span></div></div></div>
       <div class="bonus"><span class="ribbon">Bónus 3</span>
-        <div class="bstack"><img class="bk" src="bonus-img/b3-pag.jpg" alt="" width="260" height="367" loading="lazy"><img class="fr" src="bonus-img/b3-capa.jpg" alt="Capa do bónus Os 12 Erros que Tornam o Batido Pesado" width="260" height="367" loading="lazy"></div>
+        <div class="bstack"><img class="bk" src="bonus-img/b3-pag.webp" alt="" width="260" height="367" loading="lazy"><img class="fr" src="bonus-img/b3-capa.webp" alt="Capa do bónus Os 12 Erros que Tornam o Batido Pesado" width="260" height="367" loading="lazy"></div>
         <div><h3>Os 12 Erros que Tornam o Batido Pesado</h3>
           <p class="why">"E se eu ficar mal disposta ao beber?"</p>
           <p>Os erros de volume, gordura, gás e velocidade que fazem o batido pesar no estômago, e como corrigir cada um.</p>
@@ -612,6 +625,12 @@ src="https://www.facebook.com/tr?id=1728015872375859&ev=PageView&noscript=1"
       if (window.fbq) fbq("track", "InitiateCheckout", { ...PLANOS[a.dataset.checkout], currency: "EUR" });
     });
   });
+  // liga o neon do cartão de preço só quando ele aparece no ecrã
+  const pro = document.querySelector(".plan.pro");
+  if (pro && "IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => pro.classList.toggle("on", e.isIntersecting)).observe(pro);
+  } else if (pro) pro.classList.add("on");
+
   document.getElementById("yr").textContent = new Date().getFullYear();
 </script>
 </body>
