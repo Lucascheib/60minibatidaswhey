@@ -1,0 +1,7 @@
+# Configuração local do Claude (não vai para o GitHub)
+.claude/
+
+# Lixo do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
