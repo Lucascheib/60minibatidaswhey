@@ -5,3 +5,6 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Roteiros e materiais internos (não publicar na Vercel)
+criativos/
