@@ -105,10 +105,11 @@ fbq('track', 'PageView');
     margin:0 auto 8px;padding-bottom:4px;background:var(--gradient-title);-webkit-background-clip:text;background-clip:text;color:transparent}
   .hero h1{max-width:none}
   .hero h1 .l{display:block;white-space:nowrap}
-  .hero h1 .l1{font-size:min(28px,calc((100vw - 32px)*.075));line-height:1.1}
-  .hero h1 .l2{font-size:min(17.5px,calc((100vw - 32px)*.0435));margin-top:2px}
-  .hero h2{font-size:18px;font-weight:800;color:var(--text-heading-alt);line-height:1.375;margin-bottom:18px}
-  .hero h2 em{font-style:normal;color:var(--primary)}
+  .hero h1 .l1{font-size:min(26px,6.4cqw);line-height:1.12}
+  .hero h1 .l2{font-size:min(17px,4.2cqw);margin-top:4px}
+  .hero h2{font-size:min(18px,3.8cqw);letter-spacing:-.01em;font-weight:800;color:var(--text-heading-alt);line-height:1.375;margin-bottom:24px}
+  .hero h2 span{display:block;white-space:nowrap}
+  .hero h2 em{font-style:normal;color:var(--primary);white-space:nowrap}
   .mockup{position:relative;max-width:680px;margin:0 auto 14px;display:flex;justify-content:center;padding:10px 0}
   .mockup picture{display:block;width:100%}
   .mockup img{width:100%;height:auto;display:block;border-radius:18px}
@@ -132,15 +133,12 @@ fbq('track', 'PageView');
   .book b{display:block;font-size:11px;font-weight:900;line-height:1.05;text-transform:uppercase}
   .book small{display:block;font-size:8px;font-weight:700;margin-top:6px;opacity:.9;line-height:1.2}
   .book i{position:absolute;bottom:8px;left:8px;font-style:normal;font-size:22px}
-  .hero-bul{list-style:none;display:inline-block;text-align:left;margin:0 auto 14px;padding:0 6px}
-  .hero-bul li{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:700;color:var(--primary);line-height:1.4;padding:4px 0}
-  .hero-bul li span{flex-shrink:0;font-size:13px;line-height:1.5}
   .hero-desc{color:var(--text-muted);font-size:14px;font-weight:500;padding:0 8px;margin-bottom:12px;line-height:1.55}
   .anchor{display:flex;flex-direction:column;align-items:center;margin-bottom:14px}
   .anchor .from{color:var(--text-body);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
   .anchor .price{color:var(--success);font-size:36px;font-weight:900;letter-spacing:-.025em;line-height:1.1}
   .anchor .once{color:var(--text-muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-  .seals{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:14px;font-size:11px;color:var(--text-muted);
+  .seals{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:20px;font-size:11px;color:var(--text-muted);
     font-weight:700;text-transform:uppercase;letter-spacing:.05em}
   .seals span{display:flex;align-items:center;gap:6px}
   .seals svg{width:14px;height:14px;color:var(--secondary)}
@@ -309,6 +307,11 @@ fbq('track', 'PageView');
   details .a{margin-top:12px;padding:12px 0 0 30px;border-top:1px solid rgba(236,72,153,.15);font-size:13.5px;color:var(--text-body);line-height:1.6}
 
   /* ===== Final CTA ===== */
+  .recap{max-width:34rem;margin:0 auto;text-align:center;background:var(--bg-tint);border:1px dashed rgba(236,72,153,.45);border-radius:24px;padding:26px 18px}
+  .recap h2{font-size:21px;font-weight:900;text-transform:uppercase;line-height:1.2;letter-spacing:-.025em;color:var(--secondary)}
+  .recap h2 span{color:var(--primary)}
+  .recap p{font-size:14.5px;color:var(--text-body);line-height:1.65;margin:12px 0 20px}
+  .recap b{color:var(--text-strong)}
   .final{text-align:center}
   .final h2{font-size:24px;font-weight:900;text-transform:uppercase;line-height:1.2;letter-spacing:-.025em;color:var(--secondary)}
   .final h2 span{color:var(--primary)}
@@ -336,23 +339,16 @@ src="https://www.facebook.com/tr?id=1728015872375859&ev=PageView&noscript=1"
 
   <!-- 2. Hero -->
   <header class="hero">
-    <h1><span class="l l1">Proteína Sem Fome:</span><span class="l l2">60 Mini Batidos para Quem Usa Mounjaro</span></h1>
-    <h2>Atinge a tua proteína do dia em <em>3 copos pequenos</em>, mesmo sem apetite e sem enjoos.</h2>
-
+    <h1><span class="l l1">Guia com 60 Receitas</span> <span class="l l1">de Mini Batidos Proteicos</span> <span class="l l2">para Quem Usa Caneta Emagrecedora</span></h1>
     <div class="mockup">
       <picture>
-        <source type="image/avif" srcset="hero/mockup-480.avif 480w, hero/mockup-800.avif 800w, hero/mockup-1200.avif 1200w" sizes="(min-width:640px) 398px, calc(100vw - 32px)" width="1600" height="900">
-        <source type="image/webp" srcset="hero/mockup-480.webp 480w, hero/mockup-800.webp 800w, hero/mockup-1200.webp 1200w" sizes="(min-width:640px) 398px, calc(100vw - 32px)" width="1600" height="900">
-        <img src="mockup-hero.jpg" alt="Proteína Sem Fome — páginas reais do manual de 60 mini batidos" width="1600" height="900" fetchpriority="high">
+        <source type="image/avif" srcset="hero/expert-480.avif 480w, hero/expert-800.avif 800w, hero/expert-1200.avif 1200w" sizes="(min-width:640px) 398px, calc(100vw - 32px)" width="1536" height="1024">
+        <source type="image/webp" srcset="hero/expert-480.webp 480w, hero/expert-800.webp 800w, hero/expert-1200.webp 1200w" sizes="(min-width:640px) 398px, calc(100vw - 32px)" width="1536" height="1024">
+        <img src="expert-hero.jpg" alt="A segurar no telemóvel uma receita de mini batido proteico, com o guia de receitas à volta" width="1536" height="1024" fetchpriority="high">
       </picture>
     </div>
 
-    <ul class="hero-bul">
-      <li><span>✅</span>Proteína e calorias já calculadas</li>
-      <li><span>✅</span>Escolhes pelo que estás a sentir hoje</li>
-      <li><span>✅</span>Prontos em 5 minutos</li>
-      <li><span>✅</span>Ingredientes de qualquer supermercado</li>
-    </ul>
+    <h2><span>Atinge a tua proteína do dia em <em>3 copos pequenos</em>,</span> <span>mesmo sem apetite e sem enjoos.</span></h2>
 
     <a href="#precos" class="btn btn-hero pulse">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
@@ -366,7 +362,7 @@ src="https://www.facebook.com/tr?id=1728015872375859&ev=PageView&noscript=1"
     </div>
   </header>
 
-  <!-- 3. Dor -->
+  <!-- 3. Identificação / dor -->
   <section class="s-tint">
     <div class="head">
       <h2>Isto acontece-te <span>todos os dias?</span></h2>
@@ -379,32 +375,34 @@ src="https://www.facebook.com/tr?id=1728015872375859&ev=PageView&noscript=1"
       <div class="pain"><div class="ic">😮‍💨</div><p>Estás a perder peso, mas sentes-te mais fraca e a pele mais flácida.</p></div>
     </div>
     <p class="pain-turn">
-      Não é falta de força de vontade. Com a caneta, o apetite diminui e <strong>a proteína é a primeira coisa a ficar para trás</strong>.
       <span class="hl">A solução não é comer mais. É beber pouco, mas certo.</span>
     </p>
     <div class="cta-wrap"><a href="#precos" class="btn">Quero beber pouco e certo</a></div>
   </section>
 
-  <!-- 4. Benefícios -->
+  <!-- 4. Mecanismo: Método 3 Copos -->
   <section>
     <div class="head">
-      <h2>O que <span>vais receber</span></h2>
+      <h2>O Método <span>3 Copos</span></h2>
+      <p>Sem pensar no que comer. Sem forçar refeições.</p>
       <div class="divider"></div>
     </div>
-    <div class="grid2">
-      <div class="benefit"><span class="ic">🥤</span><p>60 mini batidos prontos a fazer</p></div>
-      <div class="benefit"><span class="ic">🧬</span><p>Proteína e calorias em cada receita</p></div>
-      <div class="benefit"><span class="ic">📏</span><p>Copos de 120 a 250 ml, fáceis de beber</p></div>
-      <div class="benefit"><span class="ic">🍋</span><p>Opções leves para dias de enjoo</p></div>
-      <div class="benefit"><span class="ic">⏱️</span><p>Prontos em 5 minutos</p></div>
-      <div class="benefit"><span class="ic">📸</span><p>Passo a passo com fotos em cada receita</p></div>
-      <div class="benefit"><span class="ic">🛒</span><p>Ingredientes do Lidl, Continente ou Pingo Doce</p></div>
-      <div class="benefit"><span class="ic">📱</span><p>Manual visual para consultar no telemóvel</p></div>
+    <div class="check">
+      <div class="check-item"><span class="n">1</span><p>Abre o manual no telemóvel<span>Está tudo no mesmo sítio, sempre contigo.</span></p></div>
+      <div class="check-item"><span class="n">2</span><p>Escolhe pelo que sentes hoje<span>Enjoo, sem fome, vontade de doce… há um batido para cada dia.</span></p></div>
+      <div class="check-item"><span class="n">3</span><p>Prepara em 5 minutos<span>Ingredientes simples, medidas certas, copo pequeno.</span></p></div>
+      <div class="check-item"><span class="n">4</span><p>Repete 3 vezes ao longo do dia<span>Manhã, tarde e noite. Ou leva no frasco para o trabalho.</span></p></div>
     </div>
-    <div class="cta-wrap"><a href="#precos" class="btn">Quero facilitar o meu dia</a></div>
+    <div class="formula">
+      <div class="cup"><b>🥤</b><span>20–25 g</span></div><span class="op">+</span>
+      <div class="cup"><b>🥤</b><span>20–25 g</span></div><span class="op">+</span>
+      <div class="cup"><b>🥤</b><span>20–25 g</span></div><span class="op">=</span>
+      <div class="res">60–75 g de<br>proteína</div>
+    </div>
+    <div class="cta-wrap"><a href="#precos" class="btn">Quero atingir a minha meta</a></div>
   </section>
 
-  <!-- 5. Categorias -->
+  <!-- 5. Prova: categorias -->
   <section class="s-tint">
     <div class="head">
       <h2>Escolhes pelo que <span>sentes hoje</span></h2>
@@ -422,7 +420,7 @@ src="https://www.facebook.com/tr?id=1728015872375859&ev=PageView&noscript=1"
     <p class="note">Cada receita traz ingredientes com medidas, proteína, calorias, volume em ml e tempo de preparação.</p>
   </section>
 
-  <!-- 6. Carrossel -->
+  <!-- 6. Prova: receitas reais -->
   <section class="s-white-pink">
     <div class="head">
       <h2>Vê algumas <span>das 60 receitas</span></h2>
@@ -460,29 +458,22 @@ src="https://www.facebook.com/tr?id=1728015872375859&ev=PageView&noscript=1"
     <div class="cta-wrap"><a href="#precos" class="btn">Quero ver a oferta</a></div>
   </section>
 
-  <!-- 7. Método 3 Copos -->
+  <!-- 7. Benefícios: o que muda -->
   <section>
     <div class="head">
-      <h2>O Método <span>3 Copos</span></h2>
-      <p>Sem pensar no que comer. Sem forçar refeições.</p>
+      <h2>O que muda <span>no teu dia</span></h2>
       <div class="divider"></div>
     </div>
-    <div class="check">
-      <div class="check-item"><span class="n">1</span><p>Abre o manual no telemóvel<span>Está tudo no mesmo sítio, sempre contigo.</span></p></div>
-      <div class="check-item"><span class="n">2</span><p>Escolhe pelo que sentes hoje<span>Enjoo, sem fome, vontade de doce… há um batido para cada dia.</span></p></div>
-      <div class="check-item"><span class="n">3</span><p>Prepara em 5 minutos<span>Ingredientes simples, medidas certas, copo pequeno.</span></p></div>
-      <div class="check-item"><span class="n">4</span><p>Repete 3 vezes ao longo do dia<span>Manhã, tarde e noite. Ou leva no frasco para o trabalho.</span></p></div>
+    <div class="pain-list">
+      <div class="pain"><div class="ic">✅</div><p>Chegas à proteína do dia sem forçar pratos que não entram.</p></div>
+      <div class="pain"><div class="ic">✅</div><p>Acabas cada copo: é pequeno, leve e não sobra metade.</p></div>
+      <div class="pain"><div class="ic">✅</div><p>Deixas de pensar “o que é que eu como agora?”. Abres o manual e escolhes.</p></div>
+      <div class="pain"><div class="ic">✅</div><p>Tens opção para os dias de enjoo, de pressa e de vontade de doce.</p></div>
+      <div class="pain"><div class="ic">✅</div><p>Sabes quanta proteína bebeste em cada copo, sem fazer contas.</p></div>
     </div>
-    <div class="formula">
-      <div class="cup"><b>🥤</b><span>20–25 g</span></div><span class="op">+</span>
-      <div class="cup"><b>🥤</b><span>20–25 g</span></div><span class="op">+</span>
-      <div class="cup"><b>🥤</b><span>20–25 g</span></div><span class="op">=</span>
-      <div class="res">60–75 g de<br>proteína</div>
-    </div>
-    <div class="cta-wrap"><a href="#precos" class="btn">Quero atingir a minha meta</a></div>
   </section>
 
-  <!-- 8. Bónus -->
+  <!-- 8. Empilhamento de valor: bónus -->
   <section class="s-tint">
     <div class="head">
       <h2>E ainda recebes <span>3 bónus</span></h2>
@@ -512,7 +503,7 @@ src="https://www.facebook.com/tr?id=1728015872375859&ev=PageView&noscript=1"
     <div class="cta-wrap"><a href="#precos" class="btn">Quero o pacote completo</a></div>
   </section>
 
-  <!-- 9. Preços -->
+  <!-- 9. Oferta -->
   <section class="s-pricing" id="precos">
     <div class="head">
       <h2>Escolhe a <span>tua opção</span></h2>
@@ -521,7 +512,7 @@ src="https://www.facebook.com/tr?id=1728015872375859&ev=PageView&noscript=1"
     </div>
     <div class="plans">
       <div class="plan pro">
-        <span class="badge">⭐ O mais escolhido</span>
+        <span class="badge">⭐ Melhor valor</span>
         <span class="plan-pill">Pacote Completo</span>
         <h4>60 Mini Batidos + 3 Bónus</h4>
         <ul>
@@ -552,6 +543,15 @@ src="https://www.facebook.com/tr?id=1728015872375859&ev=PageView&noscript=1"
         <a href="#" class="btn btn-full btn-ghost" data-checkout="basico">Quero só os batidos</a>
         <div class="micro">Compra segura · Acesso imediato</div>
       </div>
+    </div>
+  </section>
+
+  <!-- 9b. Resumo para quem não leu tudo -->
+  <section>
+    <div class="recap">
+      <h2>Não leste tudo? <span>Eu resumo</span></h2>
+      <p>Recebes <b>60 receitas de mini batidos proteicos</b>, feitas para quem tem pouco apetite. Divides a proteína do dia em <b>3 copos pequenos</b>, sem forçar refeições. Custa a partir de <b>7,90 €</b>, pagamento único, com acesso imediato e <b>14 dias de garantia</b>.</p>
+      <a href="#precos" class="btn">Quero os meus 60 batidos</a>
     </div>
   </section>
 
@@ -586,6 +586,8 @@ src="https://www.facebook.com/tr?id=1728015872375859&ev=PageView&noscript=1"
         <div class="a">Não. São receitas para facilitar o teu dia, não um tratamento. Fala sempre com o teu médico ou nutricionista sobre a tua meta de proteína.</div></details>
       <details><summary><span>❓</span><span class="q">Qual é a diferença entre o Básico e o Completo?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="a">O Básico tem os 60 batidos. O Completo tem os 60 batidos e os 3 bónus, incluindo a tabela da tua meta e o guia de preparação da semana, por apenas mais 5 €.</div></details>
+      <details><summary><span>❓</span><span class="q">O pagamento é seguro?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="a">Sim. O pagamento é feito na Hotmart, uma das maiores plataformas de produtos digitais. Os dados do teu cartão não passam por nós.</div></details>
       <details><summary><span>❓</span><span class="q">Como funciona a garantia?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="a">Tens 14 dias a contar da compra. Se não gostares, envias um e-mail e recebes o reembolso total, sem perguntas.</div></details>
     </div>
@@ -605,7 +607,7 @@ src="https://www.facebook.com/tr?id=1728015872375859&ev=PageView&noscript=1"
     <div class="brand">Proteína Sem Fome</div>
     <p class="disc">As informações desta página e do produto não substituem o aconselhamento médico ou nutricional personalizado. Os resultados podem variar. Este produto não é afiliado, patrocinado nem aprovado pela Eli Lilly, pela Novo Nordisk ou por qualquer fabricante de medicamentos. Mounjaro®, Ozempic® e Wegovy® são marcas registadas dos respetivos titulares.</p>
     <div class="line"></div>
-    <div class="links"><a href="#">Política de Privacidade</a><a href="#">Termos e Condições</a><a href="#">Contacto</a><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></div>
+    <div class="links"><a href="politica-privacidade.html">Política de Privacidade</a><a href="#">Termos e Condições</a><a href="mailto:agenciaelux@gmail.com">Contacto</a><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></div>
     <p class="copy">© <span id="yr"></span> Proteína Sem Fome · Todos os direitos reservados.</p>
   </footer>
 </div>
